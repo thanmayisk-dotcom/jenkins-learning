@@ -13,11 +13,11 @@ pipeline {
                 echo 'Building My Java Project...'
                 echo 'Checking Git, Java and Gradle...'
             }
-        }
+        }322
 
         stage('Test') {
             steps {
-                echo 'Running tests...'
+                echo 'Running automated tests for my project...'
             }
         }
 
