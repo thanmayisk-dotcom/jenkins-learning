@@ -36,4 +36,19 @@ pipeline {
             }
         }
     }
+
+    post {
+        always {
+            echo 'Pipeline execution finished.'
+        }
+
+        success {
+            echo 'SUCCESS: Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'FAILURE: Please check the build logs.'
+        }
+    }
 }
+
