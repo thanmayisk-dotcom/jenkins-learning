@@ -30,6 +30,15 @@ pipeline {
             }
         }
 
+        stage('Main Branch Check') {
+            when {
+                branch 'main'
+            }
+            steps {
+                echo 'This build is running on the main branch!'
+            }
+        }
+
         stage('Finish') {
             steps {
                 echo 'BUILD COMPLETED SUCCESSFULLY!'
@@ -51,4 +60,3 @@ pipeline {
         }
     }
 }
-
