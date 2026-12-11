@@ -23,13 +23,19 @@ pipeline {
 
         stage('Compile') {
             steps {
-                sh 'javac Hello.java'
+                sh 'javac Hello.java Calculator.java CalculatorTest.java'
             }
         }
 
-        stage('Run Java Program') {
+        stage('Run Hello Program') {
             steps {
                 sh 'java Hello'
+            }
+        }
+
+        stage('Run Calculator Test') {
+            steps {
+                sh 'java CalculatorTest'
             }
         }
     }
@@ -40,12 +46,11 @@ pipeline {
         }
 
         success {
-            echo 'Java program built and executed successfully!'
+            echo 'SUCCESS: Java build and tests completed!'
         }
 
         failure {
-            echo 'Build failed. Check the console output.'
+            echo 'FAILURE: Check the build logs.'
         }
     }
 }
-
