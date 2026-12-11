@@ -10,38 +10,26 @@ pipeline {
     stages {
         stage('Start') {
             steps {
-                echo '===== BUILD STARTED ====='
-                echo "Project: ${PROJECT_NAME}"
-                echo "Version: ${VERSION}"
+                echo "Starting ${PROJECT_NAME} version ${VERSION}"
             }
         }
 
-        stage('Build') {
+        stage('Check Java') {
             steps {
-                echo "Building ${PROJECT_NAME}..."
-                echo 'Checking Git, Java and Gradle...'
-                echo 'Checking project files...'
+                sh 'java -version'
+                sh 'javac -version'
             }
         }
 
-        stage('Test') {
+        stage('Compile') {
             steps {
-                echo 'Running automated tests for my project...'
+                sh 'javac Hello.java'
             }
         }
 
-        stage('Main Branch Check') {
-            when {
-                branch 'main'
-            }
+        stage('Run Java Program') {
             steps {
-                echo 'This build is running on the main branch!'
-            }
-        }
-
-        stage('Finish') {
-            steps {
-                echo 'BUILD COMPLETED SUCCESSFULLY!'
+                sh 'java Hello'
             }
         }
     }
@@ -52,11 +40,12 @@ pipeline {
         }
 
         success {
-            echo 'SUCCESS: Pipeline completed successfully!'
+            echo 'Java program built and executed successfully!'
         }
 
         failure {
-            echo 'FAILURE: Please check the build logs.'
+            echo 'Build failed. Check the console output.'
         }
     }
 }
+
