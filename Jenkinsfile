@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -12,8 +13,9 @@ pipeline {
             steps {
                 echo 'Building My Java Project...'
                 echo 'Checking Git, Java and Gradle...'
+                echo 'Checking project files...'
             }
-        }322
+        }
 
         stage('Test') {
             steps {
