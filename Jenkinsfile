@@ -1,52 +1,41 @@
 
+
 pipeline {
     agent any
 
     environment {
-        PROJECT_NAME = 'Jenkins Learning'
-        VERSION = '1.0'
+        PATH+MAVEN = '/opt/homebrew/bin'
     }
 
     stages {
         stage('Start') {
             steps {
-                echo "Starting ${PROJECT_NAME} version ${VERSION}"
+                echo 'Starting Jenkins Maven Pipeline!'
             }
         }
 
-        stage('Check Java') {
+        stage('Check Maven') {
             steps {
-                sh 'java -version'
-                sh 'javac -version'
+                sh 'mvn -version'
             }
         }
 
-        stage('Compile') {
+        stage('Build and Test') {
             steps {
-                sh 'javac Hello.java Calculator.java CalculatorTest.java'
-            }
-        }
-
-        stage('Run Hello Program') {
-            steps {
-                sh 'java Hello'
-            }
-        }
-
-        stage('Run Calculator Test') {
-            steps {
-                sh 'java CalculatorTest'
+                sh 'mvn clean test'
             }
         }
     }
 
     post {
         always {
+            junit allowEmptyResults: true,
+                  testResults: 'target/surefire-reports/*.xml'
             echo 'Pipeline execution finished.'
         }
 
         success {
-            echo 'SUCCESS: Java build and tests completed!'
+            echo 'SUCCESS: All Maven tests passed!'
         }
 
         failure {
