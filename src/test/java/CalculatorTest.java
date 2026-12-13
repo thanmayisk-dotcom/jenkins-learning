@@ -1,16 +1,16 @@
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+
 public class CalculatorTest {
 
-    public static void main(String[] args) {
+    @Test
+    void testAddition() {
 
         Calculator calculator = new Calculator();
 
         int result = calculator.add(10, 20);
 
-        if (result == 30) {
-            System.out.println("TEST PASSED!");
-        } else {
-            System.out.println("TEST FAILED!");
-        }
+        assertEquals(30, result);
     }
 }
