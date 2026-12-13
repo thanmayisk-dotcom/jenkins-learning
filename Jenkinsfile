@@ -4,7 +4,10 @@ pipeline {
     agent any
 
     environment {
-        PATH+MAVEN = '/opt/homebrew/bin'
+        environment {
+    MAVEN_HOME = '/opt/homebrew/bin'
+    PATH = "${MAVEN_HOME}:${env.PATH}"
+}
     }
 
     stages {
