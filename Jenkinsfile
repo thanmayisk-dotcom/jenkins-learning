@@ -1,19 +1,23 @@
 
-
 pipeline {
     agent any
 
     environment {
-        environment {
-    MAVEN_HOME = '/opt/homebrew/bin'
-    PATH = "${MAVEN_HOME}:${env.PATH}"
-}
+        MAVEN_HOME = '/opt/homebrew/bin'
+        PATH = "/opt/homebrew/bin:${env.PATH}"
     }
 
     stages {
-        stage('Start') {
+        stage('Checkout') {
             steps {
-                echo 'Starting Jenkins Maven Pipeline!'
+                echo 'Checking out project...'
+                checkout scm
+            }
+        }
+
+        stage('Check Java') {
+            steps {
+                sh 'java -version'
             }
         }
 
@@ -23,26 +27,36 @@ pipeline {
             }
         }
 
-        stage('Build and Test') {
+        stage('Build') {
             steps {
-                sh 'mvn clean test'
+                sh 'mvn clean compile'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'mvn test'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                sh 'mvn package'
             }
         }
     }
 
     post {
-        always {
-            junit allowEmptyResults: true,
-                  testResults: 'target/surefire-reports/*.xml'
-            echo 'Pipeline execution finished.'
-        }
-
         success {
-            echo 'SUCCESS: All Maven tests passed!'
+            echo 'Build completed successfully!'
         }
 
         failure {
-            echo 'FAILURE: Check the build logs.'
+            echo 'Build failed. Check the console output.'
+        }
+
+        always {
+            echo 'Jenkins pipeline execution finished.'
         }
     }
 }
